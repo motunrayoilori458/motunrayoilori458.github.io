@@ -157,3 +157,6 @@ main>section,.next{position:relative}
 .ln{display:block;overflow:hidden;padding-bottom:.04em}.ln>span{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}.ln.on>span{transform:none}
 .rise{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}.rise.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.ln>span,.rise{transform:none!important;opacity:1!important;transition:none}}
+@media (max-width:600px){.next .big{font-size:clamp(28px,9vw,46px);overflow-wrap:anywhere}.next{overflow:hidden}}
+@media (max-width:700px){.sc{display:none!important}}
+@media (pointer:coarse){.fview.more .dragc{scale:.55;right:8px}}

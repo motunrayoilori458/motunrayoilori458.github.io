@@ -38,6 +38,30 @@ img{max-width:100%;display:block}a{color:inherit}
 .media.wire{background:transparent!important;border-radius:4px}
 @media(prefers-reduced-motion:reduce){.ln>span,.rise{transform:none!important;opacity:1!important;transition:none}.sc,.stretch{display:none}.media.wire{background:var(--bgc)!important;border-radius:22px}}
 </style>
+<style>
+@media(min-width:1100px){.proj .media{margin-bottom:60px}}
+</style>
+<style>
+/* phone layout: screens sit above the switcher instead of under it; smaller portrait so the name shows on the first screen */
+@media(max-width:860px){
+ .media{aspect-ratio:4/3.7}
+ .shot{inset:6% 5% 56px}
+ .phones .set{inset:6% 4% 56px}
+ .phones .set div{width:28%}
+ .views{bottom:8px}
+ .views button{font-size:12px;min-height:34px;padding:0 11px}
+ .stage{width:min(60vw,260px)!important;margin-top:28px!important}
+ .hero .now{margin-top:46px}
+ .proj h3,.proj .name{font-size:clamp(26px,7.4vw,34px)}
+ .tile .tx p,.proj .sum{font-size:15.5px}
+}
+</style>
+<style>
+@media(min-width:861px){.proc .stick.band{padding-top:clamp(24px,5svh,110px);padding-bottom:clamp(24px,5svh,110px)}}
+</style>
+<style>
+@media(max-width:600px){.tl{--lw:0px}.yrs{margin-left:0}.job{grid-template-columns:minmax(0,1fr);gap:10px}.track{height:22px}.track i{top:4px;bottom:4px}}
+</style>
 </head>
 <body>
 
@@ -60,13 +84,13 @@ img{max-width:100%;display:block}a{color:inherit}
 .hero{position:relative;min-height:100svh;padding-top:96px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(20px,4vw,64px);overflow:hidden}
 .hero h1{font-size:clamp(64px,11.2vw,184px)}
 .hero h1 span{display:block}
-.hero h1 .it{font-size:.62em;color:var(--lime);display:inline;margin-left:.06em}
+.hero h1 .it{font-size:.62em;color:var(--lime);display:inline;margin-left:.06em}.hero h1 .ln>span{white-space:nowrap}
 .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:30ch;margin:28px 0 30px;color:#d9d8d0}
 .now{display:inline-flex;align-items:center;gap:10px;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;margin-bottom:26px}
 .now i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(200,255,46,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(200,255,46,0)}100%{box-shadow:0 0 0 0 rgba(200,255,46,0)}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.stage{position:relative;height:min(calc(100svh - 170px),860px);aspect-ratio:760/1307;max-width:100%;justify-self:center;align-self:end;cursor:crosshair;--px:0px;--py:0px}
+.stage{position:relative;height:min(calc(100svh - 120px),860px);aspect-ratio:760/1307;max-width:100%;justify-self:center;align-self:end;cursor:crosshair;--px:0px;--py:0px}
 .back{position:absolute;left:-38%;right:-38%;top:20%;text-align:center;font:400 clamp(80px,9.5vw,170px)/.82 var(--serif);font-style:italic;color:var(--lime);letter-spacing:-.02em;transform:translate(calc(var(--px)*-1.6),calc(var(--py)*-1.2));transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none;user-select:none}
 .back span{display:block}.back span+span{color:transparent;-webkit-text-stroke:1.5px var(--lime)}
 .me{position:absolute;inset:0;transform:translate(var(--px),var(--py));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -85,18 +109,18 @@ img{max-width:100%;display:block}a{color:inherit}
 .ticker div{display:inline-flex;gap:48px;animation:slide 32s linear infinite;font:800 20px var(--disp);font-stretch:118%;text-transform:uppercase;color:#6f706a}
 .ticker em{font-style:normal;color:var(--lime)}
 @keyframes slide{to{transform:translateX(-50%)}}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:88px}.stage{height:auto;width:min(78vw,340px);order:-1;margin-top:40px;align-self:center}.lead{max-width:none}.hint,.dim,.cur{display:none}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:88px}.stage{height:auto;width:min(78vw,340px);order:-1;margin-top:40px;align-self:center}.lead{max-width:none}.hint,.cur{display:none}.dim{top:auto;bottom:-28px;left:0;right:0;text-align:center}}
 </style>
 <header class="hero band" id="top">
   <div>
-    <div class="now"><i></i>Product designer at Immigify · Lagos</div>
+    <div class="now"><i></i>Product designer at Immigify, Austin TX · working from Lagos</div>
     <h1 class="disp"><span class="ln"><span>Rayo</span></span><span class="ln"><span>Ilori<span class="it">designs</span></span></span></h1>
     <p class="lead">Complicated products, made to feel simple. Immigration, HR, fintech, public revenue and farm operations: I turn many roles and messy rules into one clear path.</p>
     <div class="ctas"><a class="btn fill" href="#work">See selected work ↓</a><a class="btn" href="cv.html">View CV</a></div>
   </div>
   <div class="stage" id="stage" aria-label="Studio portrait of Rayo inside a design-tool selection frame">
     <div class="back" aria-hidden="true"><span>Product</span><span>designer</span></div>
-    <div class="me" id="me"><img src="assets/rayo-cut.png" alt="Rayo Ilori in a white suit, seated on a wooden stool" width="760" height="1307"></div>
+    <div class="me" id="me"><img src="assets/rayo-cut.webp" alt="Rayo Ilori in a white suit, seated on a wooden stool" width="760" height="1307"></div>
     <canvas id="dots" aria-hidden="true"></canvas>
     <div class="sel" aria-hidden="true"><b></b><b></b><span class="tag">Rayo · studio portrait</span><span class="dim">Hover to see the print dots</span></div>
     <div class="cur" id="cur" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1l15 8-7 2-3 7z" fill="#ff5bd1" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>you</span></div>
@@ -191,7 +215,7 @@ img{max-width:100%;display:block}a{color:inherit}
 .proc .pin{height:260vh;position:relative}
 .proc .stick{position:sticky;top:72px;min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center}
 .proc h2{font-size:clamp(44px,6vw,92px)}
-.proc .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(20px,3vw,40px)}
+.proc .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(44px,min(6.5vw,9svh),104px)}
 .proc .head p{max-width:40ch;margin:0;color:#55564f}
 .map{position:relative;width:100%;aspect-ratio:1240/420}
 .map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -365,15 +389,15 @@ const ws=[...fill.querySelectorAll('.w')];
 /* projects */
 const P=[
  {id:'immigify',name:'Immigify for Business',meta:'Product designer · Sep 2026 to now · B2B SaaS',sum:'One record between a company, the people it sponsors and its immigration firm. It covers the workforce, compliance risk, expiring deadlines, live cases, documents and counsel in one place. I designed it end to end: the workspace, compliance, cases with outside firms, billing and credits, onboarding, the employee portal and the marketing site.',chips:['Compliance','Counsel collaboration','Billing & credits','Employee portal'],bg:'#8b0e2a',
-  views:[['Setup tour','imm-tour.mp4','Video of the guided setup tour, from first sign-in to setup complete'],['Employees','imm-employees.jpg','Employees list with visa type, status, expiry, attorney and risk'],['Compliance','imm-compliance.jpg','Compliance overview with posture, obligations and exposure over time'],['Choose a firm','imm-firm.jpg','Choose a firm drawer with three ways to find a law firm'],['Fee due','imm-fee.jpg','Case page after a firm accepts, with the fee due'],['Billing','imm-billing.jpg','Billing page with plan, usage and credits'],['Employee portal','imm-emp-home.jpg','Employee portal home with tasks needing attention and their consultant']]},
+  views:[['Setup tour','imm-tour.mp4','Video of the guided setup tour, from first sign-in to setup complete'],['Sign up','imm-signup.jpg','Sign-up: your organisation details'],['Employees','imm-employees.jpg','Employees list with visa type, status, expiry, attorney and risk'],['Compliance','imm-compliance.jpg','Compliance overview with posture, obligations and exposure over time'],['Choose a firm','imm-firm.jpg','Choose a firm drawer with three ways to find a law firm'],['Billing','imm-billing.jpg','Billing page with plan, usage and credits'],['Employee portal','imm-emp-home.jpg','Employee portal home with tasks needing attention and their consultant']]},
  {id:'avera',name:'Avera',meta:'Fintech concept · 2026 · Mobile',sum:'A money app built around Ajo, the group savings Nigerians already trust. It has a wallet, savings goals and Ajo groups with written rules, plus an AI that tells you what is safe to spend but never moves money without your tap. A self-initiated concept.',chips:['Fintech','Ajo groups','AI with consent'],bg:'#2557e8',phones:true,
   views:[['Home',['kolo-home.jpg','kolo-goal.jpg','kolo-amount.jpg'],'Home with balance and briefing, and a savings goal'],['Ajo group',['kolo-group.jpg','kolo-review.jpg','kolo-created.jpg'],'Creating an Ajo group: name, review and created'],['Send',['kolo-send.jpg','kolo-ready.jpg','kolo-home2.jpg'],'Amount, send money and account ready'],['AI consent',['kolo-consent.jpg','kolo-home.jpg','kolo-review.jpg'],'What Avera’s AI may do, chosen before the account opens']]},
  {id:'jeme-hrm',name:'JEME HRM',meta:'JEME Technology · 2025 · Multi-tenant SaaS',sum:'An HR platform many companies share: payroll, attendance, leave, KPIs and approvals, with super admins kept apart from each company’s HR team. The project that led me to Immigify.',chips:['Payroll wizard','Role-based','Multi-tenant'],bg:'#c8ff2e',
   views:[['Run payroll','jeme-payroll-review.jpg','Run payroll wizard, choosing employees'],['Ready','jeme-payroll.jpg','Payroll ready to generate'],['Payslip','jeme-payslip.jpg','Payslip details'],['Custom roles','jeme-roles.jpg','Create a custom role with permissions'],['Analytics','jeme-analytics.jpg','HR analytics dashboard']]},
  {id:'e-ticketing',name:'Government E-Ticketing',meta:'JEME Technology · Dec 2025 · Web, mobile, USSD',sum:'Digitising tickets, invoices and revenue collection for a state government, with one system for administrators, agents, enforcement officers and citizens.',chips:['Multi-role','White-label','USSD'],bg:'#2f8f22',
   views:[['Admin','gov-inventory.jpg','Ticket inventory for administrators'],['Citizen','gov-services.jpg','Self-service portal where citizens pay for government services'],['Officer','gov-validate.jpg','Ticket validation for enforcement officers']]},
- {id:'county-choice-farm',name:'County Choice Farm',meta:'Via JEME Technology · 2026 · Enterprise web',sum:'An operations platform for a growing poultry business: layer farms, medication and stock, suppliers, finance and team access, replacing paper records and spreadsheets.',chips:['Enterprise','Stock & master data','Approvals'],bg:'#14492b',
-  views:[['Overview','ccf-farms.jpg','Layer farms overview with eggs against target and items needing attention'],['Medication','ccf-meds.jpg','Medication list with stock levels and a detail panel'],['Team & access','ccf-users.jpg','Team and access with a permissions table'],['Suppliers','ccf-blk.jpg','Blacklist supplier dialog listing what will change']]}
+ {id:'county-choice-farm',name:'County Choice Farm',meta:'Via JEME Technology · 2026 · Enterprise web',sum:'One operating system for an integrated agribusiness: poultry and fish farms, a feedmill, stores, sales, finance, HR and audit. 14 apps on one sign-in, each person seeing only the work that is theirs.',chips:['14 apps · one sign-in','Stock that balances','Approvals & audit'],bg:'#14492b',
+  views:[['Overview','ccf-farms.jpg','Layer farms overview with eggs against target and items needing attention'],['Daily record','ccf-record.jpg','Daily record laid out as opening, in, out and closing birds'],['Approvals','ccf-approve.jpg','Executive approval inbox stating that approval moves no money'],['Audit','ccf-control.jpg','Internal control exception comparing dispatch and receipt'],['Apps','ccf-apps.jpg','App launcher showing only the apps a farm manager can open']]}
 ];
 const media=p=>{
  if(p.phones)return `<div class="media phones" style="background:${p.bg}">${p.views.map((v,i)=>`<div class="set ${i?'':'on'}" role="img" aria-label="${esc(v[2])}">${v[1].map(f=>`<div><img src="${IMG+f}" alt="" loading="lazy"></div>`).join('')}</div>`).join('')}<div class="views" role="group" aria-label="Switch screen">${p.views.map((v,i)=>`<button type="button" aria-pressed="${!i}" data-v="${i}">${esc(v[0])}</button>`).join('')}</div></div>`;
@@ -422,7 +446,9 @@ function draw(){ctx.clearRect(0,0,W0,H0);const fade=1-Math.min(1,Math.max(0,(int
   ctx.restore();ctx.beginPath();ctx.arc(mx,my,R,0,6.283);ctx.strokeStyle='#c8ff2e';ctx.lineWidth=1.5;ctx.stroke()}}
 function tickIntro(){intro=Math.min(1,intro+.012);if(intro>.5)me.classList.add('dev');draw();if(intro<1)requestAnimationFrame(tickIntro)}
 const startHero=()=>{build();if(RM){me.classList.add('dev');draw()}else requestAnimationFrame(tickIntro)};
-if(img.complete&&img.naturalWidth)startHero();else img.onload=startHero;
+if(img.complete&&img.naturalWidth)startHero();else{img.onload=startHero;img.onerror=()=>{if(!/\.png$/.test(img.src))img.src=img.src.replace(/\.webp$/,'.png')}}
+/* safety net: the portrait always shows, even if the dot intro is paused or the image was slow */
+setTimeout(()=>me.classList.add('dev'),3200);
 const roStage=new ResizeObserver(()=>{if(img.complete&&img.naturalWidth)build()});roStage.observe(stage);
 const curEl=$('#cur');let cx=0,cy=0,tx=0,ty=0;const fine=matchMedia('(pointer:fine)').matches;
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;tx=mx;ty=my;
@@ -435,11 +461,11 @@ function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;curEl.style.transform=`translate
 /* tiles */
 const T=[{t:'AsteriskRD',m:'AsteriskRD · Website',d:'The site for a global product studio, with a research lab and a talent hub, plus the application flows for the hub’s internship and community programmes.',img:'ast-home.jpg',alt:'AsteriskRD website hero: Innovating Technology, Empowering Communities'},
  {t:'Holookor',m:'AsteriskRD Hub · 2026 · Web',d:'Instant human tutoring matched by AI in seconds, then turned into weekly learning tracks so quick help becomes real progress.',img:'holo-dash.jpg',alt:'Holookor tutor dashboard'},
- {t:'Blakkart',m:'Blakkart · 2025 · Web & mobile',d:'An AI-powered fashion marketplace with personalised picks and virtual try-on, built on reusable components across web and mobile.',type:['Try it on<br>first','#e8571a','AI picks · virtual try-on']}];
+ {t:'Blakkart',m:'Blakkart · 2025 · Web & mobile',d:'A fashion marketplace where you build an avatar from your measurements, by hand or with a camera scan, then try clothes on before you buy. Free and premium paths on web and mobile.',img:'bk-measure.jpg',alt:'Blakkart: choose your measurement method, manual entry or automatic camera scan, beside four avatar poses'}];
 $('#tiles').innerHTML=T.map(t=>`<article class="tile">${t.img?`<div class="pic"><img src="${IMG+t.img}" alt="${esc(t.alt)}" loading="lazy"></div>`:`<div class="pic type" style="background:${t.type[1]};color:${t.type[3]||'#0b0c0a'}"><b>${t.type[0]}</b><small>${esc(t.type[2])}</small></div>`}<div class="tx"><h3>${esc(t.t)}</h3><span>${esc(t.m)}</span><p>${esc(t.d)}</p></div></article>`).join('');
 
 /* quotes */
-const Q=[['Working with Rayo was a game-changer for our product. Her ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.','Akin. M','Founder, AsteriskRD'],['Rayo took our vision and transformed it into a seamless digital experience. Her attention to detail and design expertise elevated our brand beyond expectations.','Hillary Odogwu','Founder, Bird House'],['Rayo’s work gave our startup a distinct identity that truly resonates with our audience. Her designs are not only visually compelling but strategically impactful.','Jeremiah Okoh','Founder, JEME Technology'],['Rayo doesn’t just design; she solves problems. Her strategic approach and design thinking helped us create an intuitive, high-performing fintech platform.','Akin Akinrinmade','Founder, Blakkart']];
+const Q=[['Rayo pays close attention to detail. She notices the small things that make Immigify for Business clear for the people using it, and she follows through. Well done, Rayo.','Deji Adeshola','CTO, Immigify'],['Working with Rayo was a game-changer for our product. Her ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.','Akin. M','Founder, AsteriskRD'],['Rayo took our vision and transformed it into a seamless digital experience. Her attention to detail and design expertise elevated our brand beyond expectations.','Hillary Odogwu','Founder, Bird House'],['Rayo’s work gave our startup a distinct identity that truly resonates with our audience. Her designs are not only visually compelling but strategically impactful.','Jeremiah Okoh','Founder, JEME Technology'],['Rayo doesn’t just design; she solves problems. Her strategic approach and design thinking helped us create an intuitive, high-performing fintech platform.','Akin Akinrinmade','Founder, Blakkart']];
 $('#quotes').innerHTML=Q.map(q=>`<figure class="q"><p>“${esc(q[0])}”</p><figcaption><b>${esc(q[1])}</b><span>${esc(q[2])}</span></figcaption></figure>`).join('');
 const qr=$('#quotes');const qs=d=>qr.scrollBy({left:d*qr.firstElementChild.offsetWidth*1.03,behavior:RM?'auto':'smooth'});
 $('#qprev').addEventListener('click',()=>qs(-1));$('#qnext').addEventListener('click',()=>qs(1));
@@ -513,6 +539,23 @@ let raf=0;const tick=()=>{raf=0;const vh=innerHeight;
  if(hcopy&&!RM&&innerWidth>860){const y=scrollY,h=hcopy.offsetHeight;const p=Math.min(1,Math.max(0,y/(h*.9)));hcopy.style.opacity=(1-p*.85).toFixed(3);hcopy.style.transform=`translateY(${(-p*40).toFixed(1)}px)`}};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',()=>{cards.forEach(shape);tick()});tick();
 })();
+</script>
+<script>
+/* headline never crops: only the word "designs" gets smaller until it fits beside ILORI; the name keeps its size */
+(()=>{const fit=()=>{document.querySelectorAll('.hero h1').forEach(h=>{const it=h.querySelector('.it');h.style.fontSize='';if(it)it.style.fontSize='';const over=()=>[...h.querySelectorAll('.ln')].some(e=>e.scrollWidth>e.clientWidth+1);let k=.62,n=0;while(it&&over()&&k>.3){k-=.02;it.style.fontSize=k+'em'}let fs=parseFloat(getComputedStyle(h).fontSize);while(over()&&n<40&&fs>28){fs*=.95;h.style.fontSize=fs+'px';n++}})};
+addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);fit()})();
+</script>
+<script>
+/* phones and tablets have no hover: the print-dot lens drifts over the photo by itself, and follows a finger */
+(()=>{if(matchMedia('(hover:hover) and (pointer:fine)').matches)return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const st=document.getElementById('stage');if(!st)return;
+const dim=st.querySelector('.dim');if(dim){dim.textContent='Touch the photo to see the print dots';}
+const fire=(x,y)=>st.dispatchEvent(new PointerEvent('pointermove',{clientX:x,clientY:y,bubbles:true}));
+let drifting=false,t0=0,raf=0;const drift=now=>{if(!drifting)return;const r=st.getBoundingClientRect(),t=(now-t0)/1000;fire(r.left+r.width*(.5+.28*Math.sin(t*1.1)),r.top+r.height*(.42+.22*Math.sin(t*1.7)));if(t<7)raf=requestAnimationFrame(drift);else{drifting=false;st.dispatchEvent(new PointerEvent('pointerleave'))}};
+const start=()=>{if(RM||drifting)return;drifting=true;t0=performance.now();raf=requestAnimationFrame(drift)};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTimeout(start,2600)}),{threshold:.5}).observe(st);
+st.addEventListener('touchstart',e=>{drifting=false;const p=e.touches[0];fire(p.clientX,p.clientY)},{passive:true});
+st.addEventListener('touchmove',e=>{const p=e.touches[0];fire(p.clientX,p.clientY)},{passive:true});
+st.addEventListener('touchend',()=>setTimeout(()=>st.dispatchEvent(new PointerEvent('pointerleave')),900),{passive:true});})();
 </script>
 </body>
 </html>
